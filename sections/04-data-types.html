@@ -1,0 +1,175 @@
+<div class="section-content">
+    <h2>کار با داده‌ها در C++</h2>
+    <p>
+        C++ از شما می‌خواهد که نوع داده هر متغیر را قبل از استفاده مشخص کنید. این یکی از تفاوت‌های کلیدی با پایتون است.
+    </p>
+    <p>
+        انواع داده اصلی و اتمی در C++ عبارتند از:
+    </p>
+    <ul>
+        <li><code>int</code>: برای اعداد صحیح</li>
+        <li><code>float</code>: برای اعداد اعشاری با دقت معمولی</li>
+        <li><code>double</code>: برای اعداد اعشاری با دقت مضاعف (دقت بیشتر)</li>
+        <li><code>bool</code>: برای مقادیر بولین (true/false)</li>
+        <li><code>char</code>: برای یک کاراکترเดียว</li>
+    </ul>
+    <p>
+        همچنین یک نوع ویژه به نام <strong>اشاره‌گر (pointer)</strong> وجود دارد که آدرس حافظه را نگهداری می‌کند و در بخش‌های بعدی به آن خواهیم پرداخت.
+    </p>
+
+    <hr>
+
+    <h3>۱. داده‌های عددی (Numeric Data)</h3>
+    <p>
+        عملگرهای حسابی استاندارد <code>+</code>, <code>-</code>, <code>*</code>, و <code>/</code> مانند پایتون استفاده می‌شوند.
+    </p>
+    <div class="python-comparison">
+        <h4>تقسیم صحیح</h4>
+        <p>
+            در پایتون، برای تقسیم صحیح از <code>//</code> استفاده می‌کنیم. در C++، وقتی دو عدد صحیح (int) را بر هم تقسیم می‌کنیم، نتیجه به طور خودکار یک تقسیم صحیح خواهد بود و بخش اعشاری آن حذف می‌شود. برای دریافت نتیجه اعشاری، حداقل یکی از عملوندها باید از نوع <code>float</code> یا <code>double</code> باشد.
+        </p>
+    </div>
+    <p>
+        توان در C++ با استفاده از تابع <code>pow()</code> از کتابخانه <code>&lt;cmath&gt;</code> و باقیمانده (modulo) با عملگر <code>%</code> انجام می‌شود.
+    </p>
+    <h4>مثال: عملگرهای حسابی</h4>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;cmath&gt; // برای تابع pow
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "7 / 3 (integer division): " &lt;&lt; 7 / 3 &lt;&lt; endl; // خروجی: 2
+    cout &lt;&lt; "7.0 / 3.0 (float division): " &lt;&lt; 7.0 / 3.0 &lt;&lt; endl; // خروجی: 2.333...
+    cout &lt;&lt; "Remainder of 7/3: " &lt;&lt; 7 % 3 &lt;&lt; endl; // خروجی: 1
+    cout &lt;&lt; "2 to the power of 10: " &lt;&lt; pow(2, 10) &lt;&lt; endl; // خروجی: 1024
+    return 0;
+}</code></pre>
+
+    <hr>
+
+    <h3>۲. داده‌های بولین (Boolean Data)</h3>
+    <p>
+        نوع داده بولین در C++ با کلمه کلیدی <code>bool</code> مشخص می‌شود. مقادیر ممکن برای آن <code>true</code> و <code>false</code> (با حروف کوچک) هستند.
+    </p>
+    <div class="python-comparison">
+        <h4>مقایسه با پایتون</h4>
+        <p>
+            به تفاوت در بزرگی و کوچکی حروف توجه کنید. در پایتون، مقادیر صدق <code>True</code> و <code>False</code> با حرف بزرگ شروع می‌شوند.
+        </p>
+    </div>
+    <p>
+        عملگرهای منطقی استاندارد در C++ به شکل زیر نمایش داده می‌شوند:
+    </p>
+    <ul>
+        <li><code>and</code> منطقی: <code>&amp;&amp;</code></li>
+        <li><code>or</code> منطقی: <code>||</code></li>
+        <li><code>not</code> منطقی: <code>!</code></li>
+    </ul>
+    <p>
+        در داخل، <code>true</code> و <code>false</code> به ترتیب به عنوان 1 و 0 ذخیره می‌شوند و در خروجی نیز به همین صورت نمایش داده می‌شوند.
+    </p>
+    <h4>مثال: عملگرهای منطقی و رابطه‌ای</h4>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "true && false: " &lt;&lt; (true &amp;&amp; false) &lt;&lt; endl; // خروجی: 0
+    cout &lt;&lt; "true || false: " &lt;&lt; (true || false) &lt;&lt; endl; // خروجی: 1
+    cout &lt;&lt; "5 > 10: " &lt;&lt; (5 > 10) &lt;&lt; endl; // خروجی: 0
+    cout &lt;&lt; "((5 >= 1) && (5 <= 10)): " &lt;&lt; ((5 >= 1) &amp;&amp; (5 &lt;= 10)) &lt;&lt; endl; // خروجی: 1
+    return 0;
+}</code></pre>
+
+    <hr>
+
+    <h3>۳. داده‌های کاراکتری (Character Data)</h3>
+    <p>
+        یک تفاوت مهم دیگر با پایتون: در C++، کوتیشن‌های تکی و دوتایی معانی متفاوتی دارند.
+    </p>
+    <ul>
+        <li><strong>کوتیشن تکی (<code>''</code>):</strong> برای نوع داده <code>char</code> استفاده می‌شود که فقط یک کاراکتر را در خود جای می‌دهد.</li>
+        <li><strong>کوتیشن دوتایی (<code>""</code>):</strong> برای نوع داده <code>string</code> (رشته) استفاده می‌شود.</li>
+    </ul>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    char myChar = 'A';
+    string myString = "Hello";
+
+    cout &lt;&lt; "Character: " &lt;&lt; myChar &lt;&lt; endl;
+    cout &lt;&lt; "String: " &lt;&lt; myString &lt;&lt; endl;
+
+    // cout &lt;&lt; ('a' == "a") &lt;&lt; endl; // این خط باعث خطای کامپایل می‌شود!
+    // شما نمی‌توانید یک char را مستقیماً با یک string مقایسه کنید.
+    return 0;
+}</code></pre>
+
+    <hr>
+
+    <h3>آزمون کوتاه</h3>
+    <div class="quiz">
+        <p><strong>سوال:</strong> در کد C++ زیر، چرا متغیر <code>theBool</code> پس از تخصیص مقدار 4، مقدار 1 را در خروجی چاپ می‌کند؟</p>
+        <pre><code>bool theBool = true;
+theBool = 4;
+cout &lt;&lt; theBool &lt;&lt; endl;</code></pre>
+        <form id="quiz-form">
+            <input type="radio" id="q1-a" name="q1" value="a">
+            <label for="q1-a">A) تخصیص هر مقداری غیر از true یا false به theBool نادیده گرفته می‌شود.</label><br>
+            <input type="radio" id="q1-b" name="q1" value="b">
+            <label for="q1-b">B) تخصیص هر مقداری بزرگتر از 0 به theBool آن را true می‌کند و در غیر این صورت false.</label><br>
+            <input type="radio" id="q1-c" name="q1" value="c">
+            <label for="q1-c">C) مقدار false معادل 0 است و true معادل !false است، یعنی هر چیزی که صفر نباشد و بتواند به بولین تبدیل شود، false نیست، پس باید true باشد.</label><br>
+            <input type="radio" id="q1-d" name="q1" value="d">
+            <label for="q1-d">D) هیچکدام از موارد بالا.</label><br>
+            <button type="button" onclick="checkQuiz()">بررسی پاسخ</button>
+        </form>
+        <p id="quiz-feedback"></p>
+    </div>
+
+    <hr>
+
+    <h3>خلاصه و برگه تقلب (Cheat Sheet)</h3>
+    <div class="cheat-sheet">
+        <h4>انواع داده پایه</h4>
+        <ul>
+            <li><code>int a = 10;</code> - عدد صحیح</li>
+            <li><code>float b = 10.5f;</code> - عدد اعشاری (پسوند f توصیه می‌شود)</li>
+            <li><code>double c = 10.5;</code> - عدد اعشاری با دقت بالا</li>
+            <li><code>bool d = true;</code> - بولین (true یا false)</li>
+            <li><code>char e = 'X';</code> - یک کاراکتر (در کوتیشن تکی)</li>
+            <li><code>string f = "Hello";</code> - رشته (در کوتیشن دوتایی)</li>
+        </ul>
+        <h4>عملگرهای کلیدی</h4>
+        <ul>
+            <li>تقسیم صحیح: <code>5 / 2</code> نتیجه می‌دهد <code>2</code></li>
+            <li>تقسیم اعشاری: <code>5.0 / 2.0</code> نتیجه می‌دهد <code>2.5</code></li>
+            <li>باقیمانده: <code>5 % 2</code> نتیجه می‌دهد <code>1</code></li>
+            <li>AND منطقی: <code>&amp;&amp;</code></li>
+            <li>OR منطقی: <code>||</code></li>
+            <li>NOT منطقی: <code>!</code></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+function checkQuiz() {
+    const correctAnswer = 'c';
+    const selected = document.querySelector('input[name="q1"]:checked');
+    const feedback = document.getElementById('quiz-feedback');
+    if (!selected) {
+        feedback.textContent = 'لطفاً یک گزینه را انتخاب کنید.';
+        feedback.style.color = 'orange';
+        return;
+    }
+    if (selected.value === correctAnswer) {
+        feedback.textContent = '✅ صحیح است! در C++، هر مقدار عددی غیر صفر هنگام تبدیل به bool، به true (یا 1) تبدیل می‌شود.';
+        feedback.style.color = 'lightgreen';
+    } else {
+        feedback.textContent = '❌ اشتباه است. دوباره تلاش کنید. به نحوه تبدیل انواع داده به bool در C++ فکر کنید.';
+        feedback.style.color = 'salmon';
+    }
+}
+</script>
+<button class="complete-btn" data-section-id="04-data-types">تکمیل و ادامه</button>

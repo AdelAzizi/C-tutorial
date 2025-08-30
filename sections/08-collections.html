@@ -1,0 +1,165 @@
+<div class="section-content">
+    <h2>ساختارهای داده مجموعه‌ای (Collection Data Types)</h2>
+    <p>
+        C++ از طریق کتابخانه قالب استاندارد (Standard Template Library - STL) مجموعه‌ای غنی از ساختارهای داده را ارائه می‌دهد که برای مدیریت گروه‌هایی از داده‌ها بسیار کارآمد هستند. در اینجا به چند مورد از پرکاربردترین آن‌ها که معادل‌هایی در پایتون دارند، نگاهی می‌اندازیم.
+    </p>
+
+    <h3>۱. وکتورها (<code>std::vector</code>)</h3>
+    <div class="python-comparison">
+        <h4>معادل لیست پایتون</h4>
+        <p>
+            وکتورها بسیار شبیه به لیست‌های پایتون هستند. آن‌ها آرایه‌هایی پویا هستند که می‌توانند اندازه خود را تغییر دهند. برخلاف لیست‌های پایتون، وکتورها <strong>همگن</strong> هستند، یعنی تمام عناصر آن‌ها باید از یک نوع داده باشند.
+        </p>
+    </div>
+    <p>
+        برای استفاده از وکتورها، باید هدر <code>&lt;vector&gt;</code> را include کنید.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+using namespace std;
+
+int main(){
+    vector&lt;string&gt; myVector;
+
+    myVector.push_back("Apple"); // اضافه کردن یک عنصر به انتهای وکتور
+    myVector.push_back("Banana");
+    myVector.push_back("Cherry");
+
+    cout << "First element: " << myVector[0] << endl; // دسترسی با اندیس
+
+    cout << "Vector size: " << myVector.size() << endl; // گرفتن اندازه
+
+    // پیمایش وکتور
+    for (const auto& val : myVector) {
+        cout << val << " ";
+    }
+    cout << endl;
+
+    return 0;
+}</code></pre>
+    <p><strong>متدهای کلیدی:</strong> <code>push_back()</code>, <code>pop_back()</code>, <code>size()</code>, <code>insert()</code>, <code>erase()</code>, <code>clear()</code>.</p>
+
+    <hr>
+
+    <h3>۲. رشته‌ها (<code>std::string</code>)</h3>
+    <p>
+        در C++ مدرن، <code>std::string</code> روش ترجیحی برای کار با متن است. این کلاس بسیار شبیه به کلاس رشته در پایتون است و مدیریت حافظه را به صورت خودکار انجام می‌دهد. برای استفاده از آن، هدر <code>&lt;string&gt;</code> را include کنید.
+    </p>
+    <div class="python-comparison">
+        <h4>مقایسه با رشته پایتون و آرایه کاراکتری C</h4>
+        <p>
+            <code>std::string</code> بسیار قدرتمندتر از آرایه‌های کاراکتری به سبک C (مثلاً <code>char cstring[]</code>) است و کار با آن بسیار ساده‌تر است.
+        </p>
+    </div>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main(){
+    string s1 = "Hello";
+    string s2 = "World";
+
+    string s3 = s1 + " " + s2; // الحاق رشته‌ها
+    cout << s3 << endl;
+
+    cout << "Length of s3: " << s3.length() << endl;
+
+    // پیدا کردن یک زیررشته
+    if (s3.find("World") != string::npos) {
+        cout << "'World' found!" << endl;
+    }
+
+    return 0;
+}</code></pre>
+    <p><strong>متدهای کلیدی:</strong> <code>+</code> (الحاق), <code>append()</code>, <code>length()</code>, <code>size()</code>, <code>find()</code>, <code>substr()</code>.</p>
+
+    <hr>
+
+    <h3>۳. جداول هش (<code>std::unordered_map</code>)</h3>
+    <div class="python-comparison">
+        <h4>معادل دیکشنری پایتون</h4>
+        <p>
+            اگر از دیکشنری‌های پایتون استفاده کرده‌اید، با جداول هش آشنا هستید. <code>unordered_map</code> در C++ مجموعه‌ای از زوج‌های کلید-مقدار (key-value) را ذخیره می‌کند. این ساختار داده برای جستجوی سریع بر اساس کلید بهینه شده است.
+        </p>
+    </div>
+    <p>
+        برای استفاده از آن، هدر <code>&lt;unordered_map&gt;</code> را include کنید.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;unordered_map&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    unordered_map&lt;string, int&gt; student_ages;
+
+    student_ages["Ali"] = 22;
+    student_ages["Sara"] = 20;
+
+    cout << "Ali's age: " << student_ages["Ali"] << endl;
+
+    // پیمایش map
+    for (const auto& pair : student_ages) {
+        cout << pair.first << " is " << pair.second << " years old." << endl;
+    }
+}</code></pre>
+    <p><strong>متدهای کلیدی:</strong> <code>[]</code> (دسترسی), <code>insert()</code>, <code>erase()</code>, <code>count()</code> (برای بررسی وجود کلید).</p>
+
+    <hr>
+
+    <h3>۴. مجموعه‌های نامرتب (<code>std::unordered_set</code>)</h3>
+    <div class="python-comparison">
+        <h4>معادل set پایتون</h4>
+        <p>
+            <code>unordered_set</code> مجموعه‌ای نامرتب از عناصر <strong>منحصر به فرد</strong> است. این ساختار برای بررسی سریع وجود یک عنصر در مجموعه بسیار کارآمد است.
+        </p>
+    </div>
+    <p>
+        برای استفاده از آن، هدر <code>&lt;unordered_set&gt;</code> را include کنید.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;unordered_set&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    unordered_set&lt;string&gt; unique_words;
+
+    unique_words.insert("apple");
+    unique_words.insert("banana");
+    unique_words.insert("apple"); // این مورد اضافه نمی‌شود چون تکراری است
+
+    cout << "Number of unique words: " << unique_words.size() << endl; // خروجی: 2
+
+    if (unique_words.count("banana")) {
+        cout << "Found 'banana'!" << endl;
+    }
+}</code></pre>
+    <p><strong>متدهای کلیدی:</strong> <code>insert()</code>, <code>erase()</code>, <code>count()</code>, <code>find()</code>, <code>clear()</code>.</p>
+
+    <hr>
+
+    <h3>خلاصه و برگه تقلب (Cheat Sheet)</h3>
+    <div class="cheat-sheet">
+        <h4>تعریف مجموعه‌ها</h4>
+        <pre><code class="language-cpp">// Vector (لیست پویا)
+#include &lt;vector&gt;
+vector&lt;int&gt; v = {1, 2, 3};
+
+// String (رشته متنی)
+#include &lt;string&gt;
+string s = "text";
+
+// Unordered Map (دیکشنری)
+#include &lt;unordered_map&gt;
+unordered_map&lt;string, int&gt; m;
+m["key"] = 100;
+
+// Unordered Set (مجموعه منحصر به فرد)
+#include &lt;unordered_set&gt;
+unordered_set&lt;int&gt; us = {1, 2, 3};
+</code></pre>
+    </div>
+</div>

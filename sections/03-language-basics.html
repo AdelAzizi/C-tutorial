@@ -1,0 +1,159 @@
+<div class="section-content">
+    <h2>مبانی زبان C++</h2>
+    <p>
+        حالا که با یک برنامه ساده C++ و نحوه کامپایل آن آشنا شدیم، بیایید اجزای مختلف آن را با دقت بیشتری بررسی کنیم.
+    </p>
+
+    <h3>۱. استفاده از هدرها و کتابخانه‌ها (Headers and Libraries)</h3>
+    <p>
+        دستوراتی در C++ که با علامت <code>#</code> شروع می‌شوند، <strong>دستورات پیش‌پردازنده</strong> نام دارند. این دستورات به پیش‌پردازنده می‌گویند که کدام فایل، هدر یا کتابخانه را برای کامپایلر آماده کند. برای مثال، <code>#include &lt;iostream&gt;</code> اطمینان می‌دهد که کتابخانه <code>iostream</code> در زمان کامپایل در دسترس است.
+    </p>
+    <div class="python-comparison">
+        <h4>مقایسه با <code>import</code> در پایتون</h4>
+        <p>
+            می‌توانید دستور <code>#include</code> در C++ را کمی شبیه به دستور <code>import</code> در پایتون در نظر بگیرید. با این تفاوت که <code>import</code> در پایتون مستقیماً به کد نوشته شده در فایل دیگر دسترسی پیدا می‌کند، در حالی که <code>#include</code> در C++ کلاس‌ها و توابع را از یک فایل دیگر <em>کپی</em> می‌کند.
+        </p>
+        <p>در پایتون:</p>
+        <pre><code class="language-python">import math</code></pre>
+        <p>در C++ (به جز قابلیت <code>import</code> در C++23):</p>
+        <pre><code class="language-cpp">// برای کتابخانه‌های استاندارد
+#include &lt;iostream&gt;
+
+// برای فایل‌های هدر شخصی
+#include "my_functions.h"</code></pre>
+        <p>
+            از علامت‌های <code>&lt;&gt;</code> برای کتابخانه‌های ارائه شده توسط کامپایلر (مانند کتابخانه استاندارد) و از دابل کوتیشن <code>" "</code> برای فایل‌های هدر خودمان استفاده می‌کنیم.
+        </p>
+    </div>
+
+    <hr>
+
+    <h3>۲. تابع اصلی (The main function)</h3>
+    <p>
+        برخلاف پایتون، هر برنامه C++ <strong>باید</strong> یک تابع <code>main</code> داشته باشد که با <code>int main()</code> شروع می‌شود. این تابع به طور ضمنی توسط سیستم‌عامل فراخوانی می‌شود، برخلاف پایتون که ما باید صراحتاً تابع <code>main</code> خود را فراخوانی کنیم.
+    </p>
+    <ul>
+        <li><code>int</code> در <code>int main()</code> نشان می‌دهد که نوع خروجی (return type) این تابع یک عدد صحیح (integer) است.</li>
+        <li>خط آخر تابع <code>main</code> معمولاً <code>return 0;</code> است. بازگشت مقدار 0 به سیستم‌عامل نشان می‌دهد که برنامه با موفقیت به پایان رسیده است.</li>
+        <li>بلوک‌های کد در C++ با آکولاد <code>{ }</code> گروه‌بندی می‌شوند، که مشابه تورفتگی (indentation) در پایتون عمل می‌کند.</li>
+        <li>اکثر دستورات در C++ باید با نقطه ویرگول (semicolon) <code>;</code> به پایان برسند.</li>
+    </ul>
+    <pre><code class="language-cpp">int main() {
+    // کد شما اینجا قرار می‌گیرد
+    return 0; // نشان‌دهنده پایان موفقیت‌آمیز برنامه
+}</code></pre>
+
+    <hr>
+
+    <h3>۳. کامنت‌گذاری در C++</h3>
+    <p>
+        پایتون و C++ هر دو از کامنت‌ها پشتیبانی می‌کنند که توسط مفسر یا کامپایلر نادیده گرفته می‌شوند.
+    </p>
+    <ul>
+        <li><strong>کامنت تک‌خطی:</strong> در پایتون با <code>#</code> و در C++ با <code>//</code> مشخص می‌شود.</li>
+        <li><strong>کامنت چندخطی:</strong> در پایتون با سه کوتیشن <code>"""..."""</code> و در C++ با <code>/* ... */</code> مشخص می‌شود.</li>
+    </ul>
+    <pre><code class="language-cpp">// این یک کامنت تک‌خطی در C++ است
+
+/*
+  این یک کامنت
+  چندخطی در C++ است.
+*/</code></pre>
+
+    <hr>
+
+    <h3>۴. خروجی استاندارد (Standard Output)</h3>
+    <p>
+        کتابخانه <code>&lt;iostream&gt;</code> به ما امکان تعامل با ورودی و خروجی استاندارد را می‌دهد. این کار از طریق یک مفهوم به نام <strong>استریم (stream)</strong> انجام می‌شود.
+    </p>
+    <p>
+        استریم خروجی استاندارد <code>cout</code> (مخفف character output) کاراکترها را به صفحه نمایش ارسال می‌کند. این دستور مشابه <code>print</code> در پایتون است. همراه با <code>cout</code>، از عملگر خروجی <code>&lt;&lt;</code> استفاده می‌شود.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt; // برای استفاده از نوع داده string
+using namespace std;
+
+int main() {
+    int num = 42;
+    string name = "Mohammad";
+
+    // استفاده از << برای زنجیر کردن خروجی‌ها
+    cout << "My name is " << name << " and my favorite number is " << num << endl;
+
+    return 0;
+}</code></pre>
+    <p>
+        در کد بالا، <code>endl</code> (مخفف end line) معادل <code>\n</code> است و مکان‌نما را به خط بعدی می‌برد.
+    </p>
+
+    <h4>فرمت‌بندی رشته‌ها</h4>
+    <p>
+        مانند f-string در پایتون، C++20 کتابخانه <code>&lt;format&gt;</code> را معرفی کرد، اما هنوز توسط همه کامپایلرها پشتیبانی نمی‌شود.
+    </p>
+    <pre><code class="language-cpp">// C++20 with <format> library
+#include &lt;format&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    int num = 42;
+    string name = "Mohammad";
+    cout << format("My name is {} and my favorite number is {}", name, num);
+    return 0;
+}</code></pre>
+    <p>
+        روش قدیمی‌تر و سازگارتر، استفاده از تابع <code>printf</code> از زبان C است که الگوی آن در بسیاری از زبان‌های دیگر نیز دیده می‌شود.
+    </p>
+    <pre><code class="language-cpp">// C-style with printf
+#include &lt;cstdio&gt; // or &lt;stdio.h&gt;
+
+int main() {
+    int num = 42;
+    char name[] = "Mohammad";
+    printf("My name is %s and my favorite number is %d\n", name, num);
+    return 0;
+}</code></pre>
+
+    <hr>
+
+    <h3>۵. ورودی استاندارد (Standard Input)</h3>
+    <p>
+        برای دریافت ورودی از کاربر، از <code>cin</code> (مخفف character input) و عملگر ورودی <code>&gt;&gt;</code> استفاده می‌کنیم.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int age;
+    string name;
+
+    cout << "Please enter your name: ";
+    cin >> name;
+
+    cout << "Please enter your age: ";
+    cin >> age;
+
+    cout << "Hello " << name << "! You are " << age << " years old." << endl;
+    return 0;
+}</code></pre>
+
+    <hr>
+
+    <h3>۶. تعریف نوع (Type Declarations)</h3>
+    <p>
+        یکی از بزرگترین تفاوت‌های C++ با پایتون، <strong>تایپ استاتیک (static typing)</strong> است. در C++، شما باید نوع هر متغیر را قبل از استفاده مشخص کنید و این نوع دیگر قابل تغییر نیست.
+    </p>
+    <p>
+        برای مثال، <code>float num;</code> به کامپایلر می‌گوید که فضایی برای یک عدد اعشاری به نام <code>num</code> کنار بگذارد. این کار به کامپایلر کمک می‌کند تا خطاها را زودتر تشخیص دهد و کد را بهینه کند.
+    </p>
+    <div class="python-comparison">
+        <h4>مقایسه با تایپ دینامیک پایتون</h4>
+        <p>در پایتون، نیازی به تعریف نوع متغیر ندارید و می‌توانید نوع آن را در طول برنامه تغییر دهید:</p>
+        <pre><code class="language-python">my_var = 10      # my_var is an int
+my_var = "hello" # now my_var is a string</code></pre>
+        <p>این کار در C++ غیرممکن است:</p>
+        <pre><code class="language-cpp">int myVar = 10;
+// myVar = "hello"; // این خط باعث خطای کامپایل می‌شود!</code></pre>
+    </div>
+    <button class="complete-btn" data-section-id="03-language-basics">تکمیل و ادامه</button>
+</div>

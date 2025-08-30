@@ -1,0 +1,146 @@
+<div class="section-content">
+    <h2>توابع در C++</h2>
+    <p>
+        توابع به ما اجازه می‌دهند تا جزئیات یک محاسبه را پنهان کرده و کدهایمان را ماژولار و قابل استفاده مجدد کنیم. یک تعریف تابع نیازمند یک نام، گروهی از پارامترها، یک نوع بازگشتی (return type) و یک بدنه است.
+    </p>
+
+    <h3>۱. تعریف و فراخوانی تابع</h3>
+    <p>
+        سینتکس تعریف یک تابع شامل نام، لیستی از پارامترهای رسمی در داخل پرانتز و نوع داده آن‌ها، و نوع بازگشتی تابع است.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// تابعی که یک عدد را می‌گیرد و دو برابر آن را برمی‌گرداند
+int timesTwo(int num) {
+    // return type 'int' نشان می‌دهد که یک عدد صحیح بازگردانده می‌شود
+    return num * 2;
+}
+
+int main() {
+    // فراخوانی تابع با آرگومان 5
+    cout << timesTwo(5) << endl; // خروجی: 10
+    return 0;
+}</code></pre>
+
+    <h4>توابع بدون مقدار بازگشتی (<code>void</code>)</h4>
+    <p>
+        تابعی که مقداری را برنمی‌گرداند، نوع بازگشتی آن <code>void</code> است. این توابع ممکن است کارهایی مانند چاپ روی صفحه را انجام دهند، اما نتیجه‌ای را برای استفاده در محاسبات دیگر برنمی‌گردانند.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// این تابع فقط یک مقدار را چاپ می‌کند و چیزی برنمی‌گرداند
+void printMessage(string message) {
+    cout << message << endl;
+}
+
+int main() {
+    printMessage("Hello from a void function!");
+    return 0;
+}</code></pre>
+
+    <hr>
+
+    <h3>۲. مکانیزم ارسال پارامتر</h3>
+    <p>
+        در C++ دو روش اصلی برای ارسال آرگومان‌ها به توابع وجود دارد.
+    </p>
+
+    <h4>ارسال با مقدار (Pass-by-Value)</h4>
+    <p>
+        این روش پیش‌فرض است. در این حالت، یک <strong>کپی</strong> از مقدار آرگومان به پارامتر تابع ارسال می‌شود. هرگونه تغییر در پارامتر داخل تابع، روی متغیر اصلی در خارج از تابع تأثیری <strong>ندارد</strong>.
+    </p>
+    <pre><code class="language-cpp">void tryToChange(int localVar) {
+    localVar = 100; // این فقط کپی را تغییر می‌دهد
+}
+
+int main() {
+    int mainVar = 5;
+    tryToChange(mainVar);
+    cout << mainVar << endl; // خروجی همچنان 5 است
+    return 0;
+}</code></pre>
+
+    <h4>ارسال با ارجاع (Pass-by-Reference)</h4>
+    <p>
+        گاهی اوقات ما می‌خواهیم که یک تابع بتواند مقدار متغیر اصلی را تغییر دهد. برای این کار، از <strong>ارسال با ارجاع</strong> استفاده می‌کنیم. در این روش، به جای یک کپی، آدرس حافظه متغیر به تابع ارسال می‌شود. برای این کار از علامت <code>&amp;</code> در تعریف پارامتر استفاده می‌کنیم.
+    </p>
+    <p>
+        این روش زمانی مفید است که می‌خواهید یک تابع بیش از یک مقدار را "برگرداند" یا از کپی کردن داده‌های بزرگ جلوگیری کنید.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// این تابع مقادیر دو متغیر را جابجا می‌کند
+void swap_values(int &amp;variable1, int &amp;variable2) {
+    int temp = variable1;
+    variable1 = variable2;
+    variable2 = temp;
+}
+
+int main( ) {
+    int first_num = 7;
+    int second_num = 8;
+    cout << "Before: " << first_num << ", " << second_num << endl;
+    swap_values(first_num, second_num);
+    cout << "After: " << first_num << ", " << second_num << endl;
+    return 0;
+}</code></pre>
+    <p>خروجی این برنامه نشان می‌دهد که مقادیر <code>first_num</code> و <code>second_num</code> واقعاً جابجا شده‌اند.</p>
+
+    <hr>
+
+    <h3>۳. سربارگذاری توابع (Function Overloading)</h3>
+    <p>
+        سربارگذاری تابع قابلیتی در C++ است که به شما امکان می‌دهد چندین تابع با نام یکسان اما با پیاده‌سازی‌های متفاوت ایجاد کنید. کامپایلر C++ می‌تواند بین این توابع بر اساس <strong>تعداد</strong> یا <strong>نوع داده</strong> پارامترهای آن‌ها تمایز قائل شود.
+    </p>
+    <div class="python-comparison">
+        <h4>مقایسه با پایتون</h4>
+        <p>
+            پایتون از سربارگذاری توابع پشتیبانی نمی‌کند. برای دستیابی به عملکرد مشابه در پایتون، معمولاً از پارامترهای اختیاری با مقادیر پیش‌فرض استفاده می‌شود.
+        </p>
+    </div>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void myfunct(int n) {
+     cout << "Function with 1 int parameter: " << n << endl;
+}
+
+void myfunct(int n, int m) {
+     cout << "Function with 2 int parameters: " << n << " and " << m << endl;
+}
+
+void myfunct(string s) {
+     cout << "Function with 1 string parameter: " << s << endl;
+}
+
+int main() {
+    myfunct(4);       // تابع اول را فراخوانی می‌کند
+    myfunct(5, 6);    // تابع دوم را فراخوانی می‌کند
+    myfunct("test");  // تابع سوم را فراخوانی می‌کند
+    return 0;
+}</code></pre>
+
+    <hr>
+
+    <h3>خلاصه و برگه تقلب (Cheat Sheet)</h3>
+    <div class="cheat-sheet">
+        <h4>تعریف تابع پایه</h4>
+        <pre><code class="language-cpp">returnType functionName(type1 param1, type2 param2) {
+    // function body
+    return value; // (if not void)
+}</code></pre>
+        <h4>ارسال پارامتر</h4>
+        <ul>
+            <li><code>void func(int x);</code> - <strong>ارسال با مقدار (Pass-by-Value):</strong> یک کپی از آرگومان ساخته می‌شود. تابع نمی‌تواند متغیر اصلی را تغییر دهد.</li>
+            <li><code>void func(int&amp; x);</code> - <strong>ارسال با ارجاع (Pass-by-Reference):</strong> ارجاعی به متغیر اصلی ارسال می‌شود. تابع <strong>می‌تواند</strong> متغیر اصلی را تغییر دهد.</li>
+            <li><code>void func(const int&amp; x);</code> - <strong>ارسال با ارجاع ثابت (Pass-by-Constant-Reference):</strong> ارجاعی ارسال می‌شود اما تابع <strong>نمی‌تواند</strong> متغیر را تغییر دهد. این روش برای داده‌های بزرگ که نمی‌خواهیم کپی شوند، بهینه است.</li>
+        </ul>
+        <h4>سربارگذاری</h4>
+        <p>توابع با نام یکسان اما لیست پارامترهای متفاوت مجاز هستند.</p>
+        <pre><code class="language-cpp">int add(int a, int b);
+double add(double a, double b);</code></pre>
+    </div>
+</div>

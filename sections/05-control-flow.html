@@ -1,0 +1,190 @@
+<div class="section-content">
+    <h2>ساختارهای کنترل: شرط‌ها و حلقه‌ها</h2>
+    <p>
+        الگوریتم‌ها به دو ساختار کنترلی مهم نیاز دارند: انتخاب (selection) و تکرار (iteration). C++ هر دوی این موارد را پشتیبانی می‌کند.
+    </p>
+
+    <h3>۱. دستورات شرطی (Conditional Statements)</h3>
+    <p>
+        دستورات شرطی در پایتون و C++ بسیار شبیه به هم هستند.
+    </p>
+
+    <h4>دستور <code>if</code> ساده</h4>
+    <div class="comparison-grid">
+        <div class="python-comparison">
+            <h5>پایتون</h5>
+            <pre><code class="language-python">if condition:
+    # block of code
+    ...</code></pre>
+        </div>
+        <div class="cpp-comparison">
+            <h5>C++</h5>
+            <pre><code class="language-cpp">if (condition) {
+    // block of code
+    ...
+}</code></pre>
+        </div>
+    </div>
+    <p>
+        مجدداً می‌بینید که در C++، آکولادها <code>{ }</code> بلوک کد را تعریف می‌کنند، نه تورفتگی. همچنین، پرانتزها در اطراف شرط در C++ <strong>الزامی</strong> هستند.
+    </p>
+
+    <h4>دستور <code>if-else</code></h4>
+    <div class="comparison-grid">
+        <div class="python-comparison">
+            <h5>پایتون</h5>
+            <pre><code class="language-python">if condition:
+    # ...
+else:
+    # ...</code></pre>
+        </div>
+        <div class="cpp-comparison">
+            <h5>C++</h5>
+            <pre><code class="language-cpp">if (condition) {
+    // ...
+} else {
+    // ...
+}</code></pre>
+        </div>
+    </div>
+
+    <h4>شبیه‌سازی <code>elif</code></h4>
+    <p>
+        C++ دستور <code>elif</code> مانند پایتون ندارد. برای رسیدن به عملکرد مشابه، از ترکیب <code>else if</code> استفاده می‌کنیم.
+    </p>
+    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int grade = 85;
+
+    if (grade < 60) {
+        cout << "F" << endl;
+    } else if (grade < 70) {
+        cout << "D" << endl;
+    } else if (grade < 80) {
+        cout << "C" << endl;
+    } else if (grade < 90) {
+        cout << "B" << endl;
+    } else {
+        cout << "A" << endl;
+    }
+    return 0;
+}</code></pre>
+
+    <h4>دستور <code>switch</code></h4>
+    <p>
+        C++ همچنین از یک دستور <code>switch</code> پشتیبانی می‌کند که تحت شرایط خاصی شبیه به <code>elif</code> عمل می‌کند. این دستور یک متغیر را در برابر چندین "case" یا حالت ممکن بررسی می‌کند.
+    </p>
+    <p class="note">
+        <strong>توصیه:</strong> استفاده از <code>switch</code> اغلب توصیه نمی‌شود. اولاً، به اندازه <code>else if</code> قدرتمند نیست، زیرا متغیر <code>switch</code> فقط می‌تواند برای برابری با یک مقدار صحیح یا ثابت شمارشی (enum) مقایسه شود. ثانیاً، فراموش کردن دستور <code>break</code> بسیار آسان است که منجر به اجرای ناخواسته کدهای بعدی ("fallthrough") می‌شود.
+    </p>
+
+    <hr>
+
+    <h3>۲. حلقه‌ها (Loops)</h3>
+    <p>برای تکرار یک بلوک کد، C++ ساختارهای استاندارد <code>while</code> و <code>for</code> را ارائه می‌دهد.</p>
+
+    <h4>حلقه <code>while</code></h4>
+    <p>
+        حلقه <code>while</code> یک بدنه کد را تا زمانی که یک شرط درست باشد، تکرار می‌کند.
+    </p>
+    <div class="comparison-grid">
+        <div class="python-comparison">
+            <h5>پایتون</h5>
+            <pre><code class="language-python">counter = 1
+while counter <= 5:
+    print("Hello, world")
+    counter += 1</code></pre>
+        </div>
+        <div class="cpp-comparison">
+            <h5>C++</h5>
+            <pre><code class="language-cpp">int counter = 1;
+while (counter <= 5) {
+    cout << "Hello, world" << endl;
+    counter++; // Same as counter = counter + 1
+}</code></pre>
+        </div>
+    </div>
+
+    <h4>حلقه <code>for</code></h4>
+    <p>
+        حلقه <code>for</code> به ما اجازه می‌دهد تا یک حلقه را برای تعداد مشخصی از تکرارها اجرا کنیم. این ساختار برای پیمایش در یک محدوده از مقادیر بسیار مفید است.
+    </p>
+    <div class="comparison-grid">
+        <div class="python-comparison">
+            <h5>پایتون</h5>
+            <pre><code class="language-python">for i in range(5):
+    print(i * i)</code></pre>
+        </div>
+        <div class="cpp-comparison">
+            <h5>C++</h5>
+            <pre><code class="language-cpp">for (int i = 0; i < 5; i++) {
+    cout << i * i << endl;
+}</code></pre>
+        </div>
+    </div>
+    <p>
+        ساختار حلقه <code>for</code> در C++ سه بخش دارد که با نقطه ویرگول از هم جدا شده‌اند: <code>for (initialization; condition; increment)</code>.
+    </p>
+
+    <hr>
+
+    <h3>مقایسه عملکرد: سرعت پایتون در برابر C++</h3>
+    <p>
+        همانطور که قبلاً اشاره شد، یکی از مزایای اصلی C++ سرعت آن است. بیایید یک حلقه ساده را که یک میلیارد بار تکرار می‌شود، در هر دو زبان مقایسه کنیم.
+    </p>
+    <div class="comparison-grid">
+        <div class="python-comparison">
+            <h5>پایتون</h5>
+            <pre><code class="language-python">import time
+start_time = time.time()
+n = 0
+while n < 1_000_000_000:
+    n += 1
+end_time = time.time()
+duration = end_time - start_time
+# Time taken: ~99 seconds (on a sample machine)
+</code></pre>
+        </div>
+        <div class="cpp-comparison">
+            <h5>C++</h5>
+            <pre><code class="language-cpp">#include &lt;chrono&gt;
+auto start = high_resolution_clock::now();
+int n = 0;
+while (n < 1'000'000'000) { // C++14+ allows ' for digit separation
+    n++;
+}
+auto stop = high_resolution_clock::now();
+auto duration = duration_cast&lt;milliseconds&gt;(stop - start);
+// Time taken: ~2334 milliseconds (on the same machine)
+</code></pre>
+        </div>
+    </div>
+    <p class="note">
+        همانطور که می‌بینید، کد C++ به طور قابل توجهی سریع‌تر است. این به دلیل ماهیت کامپایلری و نزدیکی آن به سخت‌افزار است.
+    </p>
+
+    <hr>
+
+    <h3>خلاصه و برگه تقلب (Cheat Sheet)</h3>
+    <div class="cheat-sheet">
+        <h4>ساختارهای شرطی</h4>
+        <pre><code class="language-cpp">if (condition) {
+    // ...
+} else if (other_condition) {
+    // ...
+} else {
+    // ...
+}</code></pre>
+        <h4>حلقه While</h4>
+        <pre><code class="language-cpp">while (condition) {
+    // code to repeat
+}</code></pre>
+        <h4>حلقه For</h4>
+        <pre><code class="language-cpp">for (int i = 0; i < 10; i++) {
+    // loops 10 times
+}</code></pre>
+    </div>
+    <button class="complete-btn" data-section-id="05-control-flow">تکمیل و ادامه</button>
+</div>

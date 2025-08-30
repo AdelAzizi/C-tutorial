@@ -1,0 +1,62 @@
+<div class="section-content">
+    <h2>نگاهی به یک برنامه C++: سلام، دنیا!</h2>
+    <p>
+        یک سنت قدیمی در علوم کامپیوتر، نوشتن برنامه‌ای به نام "hello world" است. این برنامه ساده و آسان است و هیچ خطای منطقی در آن ممکن نیست، بنابراین اجرای موفقیت‌آمیز آن فقط به درک سینتکس بستگی دارد.
+    </p>
+
+    <h3>مقایسه با پایتون</h3>
+    <div class="python-comparison">
+        <h4>مثال در پایتون</h4>
+        <p>بیایید نگاهی به نسخه ساده "hello world" در پایتون بیندازیم:</p>
+        <pre><code class="language-python">print("Hello World!")</code></pre>
+        <p>و حالا، نسخه "پیچیده‌تر" با تابع <code>main</code> در پایتون:</p>
+        <pre><code class="language-python">def main():
+    print("Hello World!")
+
+main()</code></pre>
+    </div>
+
+    <hr>
+
+    <h3>مثال در C++</h3>
+    <p>
+        در ادامه، تقریباً همین برنامه را که با C++23 نوشته شده است، مشاهده می‌کنید. این سینتکس بسیار شبیه پایتون است اما متاسفانه هنوز توسط اکثر کامپایلرها پشتیبانی نمی‌شود.
+    </p>
+    <pre><code class="language-cpp">// C++23 (Modern C++)
+import std;
+
+int main() {
+    std::print("Hello, World!");
+}</code></pre>
+    <p class="note">
+        <strong>نکته:</strong> دستورات <code>import</code>، <code>print</code> و <code>println</code> فقط در C++23 و نسخه‌های جدیدتر در دسترس هستند.
+    </p>
+
+    <p>
+        بنابراین، ما به سراغ نسخه رایج‌تر این برنامه می‌رویم که از استاندارد C++11 تا C++20 استفاده می‌کند و از <code>cout</code> برای چاپ خروجی بهره می‌برد.
+    </p>
+    <pre><code class="language-cpp">// C++11 to C++20
+#include &lt;iostream&gt;
+
+int main(){
+    std::cout &lt;&lt; "Hello World!\\n";
+    return 0;
+}</code></pre>
+    <p>
+        این برنامه را می‌توان به شکل زیر نیز نوشت تا کار با ورودی و خروجی استاندارد کمی ساده‌تر شود:
+    </p>
+    <pre><code class="language-cpp">// Alternative with 'using namespace'
+#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+    cout &lt;&lt; "Hello World!\\n";
+    return 0;
+}</code></pre>
+
+    <h3>تحلیل کد C++</h3>
+    <p>
+        چیزی که می‌بینیم این است که در هسته برنامه، شباهت‌هایی با نسخه پایتون وجود دارد، مانند تابع <code>main</code> و رشته "Hello world". با این حال، در C++ چیزهای بیشتری در اطراف آن وجود دارد که دیدن هسته اصلی برنامه را دشوارتر می‌کند. نگران نباشید! یک مهارت مهم برای یک دانشمند کامپیوتر این است که یاد بگیرد چه چیزی را نادیده بگیرد و به چه چیزی با دقت نگاه کند. به زودی خواهید دید که برخی از عناصر C++ با عادت کردن به دیدنشان، در پس‌زمینه محو می‌شوند.
+    </p>
+    <button class="complete-btn" data-section-id="01-hello-world">تکمیل و ادامه</button>
+</div>
