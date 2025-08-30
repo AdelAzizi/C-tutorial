@@ -45,6 +45,9 @@ int main() {
     <p>
         یک <strong>اشاره‌گر</strong> متغیری است که یک آدرس حافظه را در خود نگه می‌دارد. به جای نگهداری خود داده، به مکانی که داده در آن ذخیره شده است، "اشاره" می‌کند.
     </p>
+    <div class="diagram-placeholder">
+        <p>[محل قرارگیری دیاگرام برای نمایش بصری یک متغیر در حافظه و یک اشاره‌گر که به آدرس آن اشاره می‌کند]</p>
+    </div>
     <ul>
         <li>برای تعریف یک اشاره‌گر، از علامت ستاره <code>*</code> استفاده می‌کنیم.</li>
         <li>برای گرفتن آدرس حافظه یک متغیر، از عملگر "address-of" یعنی <code>&amp;</code> استفاده می‌کنیم.</li>
@@ -116,9 +119,28 @@ int main() {
 
     <hr>
 
-    <h3>خلاصه و برگه تقلب (Cheat Sheet)</h3>
+    <div class="quiz" id="mc-quiz-2">
+        <h4>آزمون کوتاه: اشاره‌گرها</h4>
+        <p><strong>سوال:</strong> اگر خطوط <code>varN = 50;</code> و <code>cout &lt;&lt; *ptrN &lt;&lt; endl;</code> به کد زیر اضافه شوند، خروجی چه خواهد بود؟</p>
+        <pre><code>int varN = 9;
+int *ptrN = &amp;varN;
+// new code inserted here
+        </code></pre>
+        <form id="mc-form-2">
+            <input type="radio" name="q2" value="a"><label>A) 9</label><br>
+            <input type="radio" name="q2" value="b"><label>B) 50</label><br>
+            <input type="radio" name="q2" value="c"><label>C) یک آدرس حافظه</label><br>
+            <input type="radio" name="q2" value="d"><label>D) خطای کامپایل</label><br>
+            <button type="button" class="check-quiz-btn" data-quiz-id="2">بررسی پاسخ</button>
+        </form>
+        <div class="feedback-container"></div>
+    </div>
+
+    <hr>
+
     <div class="cheat-sheet">
-        <h4>آرایه‌ها</h4>
+        <h4>خلاصه و برگه تقلب (Cheat Sheet)</h4>
+        <h5>آرایه‌ها</h5>
         <pre><code class="language-cpp">int arr[] = {10, 20, 30}; // تعریف
 int x = arr[0];             // دسترسی (x = 10)
 arr[1] = 25;                // تغییر مقدار

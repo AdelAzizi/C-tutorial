@@ -9,43 +9,37 @@
         دستورات شرطی در پایتون و C++ بسیار شبیه به هم هستند.
     </p>
 
-    <h4>دستور <code>if</code> ساده</h4>
-    <div class="comparison-grid">
-        <div class="python-comparison">
-            <h5>پایتون</h5>
-            <pre><code class="language-python">if condition:
+    <div class="python-comparison">
+        <h4>مقایسه: دستور if در پایتون</h4>
+        <pre><code class="language-python">if condition:
     # block of code
     ...</code></pre>
-        </div>
-        <div class="cpp-comparison">
-            <h5>C++</h5>
-            <pre><code class="language-cpp">if (condition) {
+    </div>
+    <div class="cpp-comparison">
+        <h4>دستور if در C++</h4>
+        <pre><code class="language-cpp">if (condition) {
     // block of code
     ...
 }</code></pre>
-        </div>
     </div>
     <p>
         مجدداً می‌بینید که در C++، آکولادها <code>{ }</code> بلوک کد را تعریف می‌کنند، نه تورفتگی. همچنین، پرانتزها در اطراف شرط در C++ <strong>الزامی</strong> هستند.
     </p>
 
-    <h4>دستور <code>if-else</code></h4>
-    <div class="comparison-grid">
-        <div class="python-comparison">
-            <h5>پایتون</h5>
-            <pre><code class="language-python">if condition:
+    <div class="python-comparison">
+        <h4>مقایسه: دستور if-else در پایتون</h4>
+        <pre><code class="language-python">if condition:
     # ...
 else:
     # ...</code></pre>
-        </div>
-        <div class="cpp-comparison">
-            <h5>C++</h5>
-            <pre><code class="language-cpp">if (condition) {
+    </div>
+    <div class="cpp-comparison">
+        <h4>دستور if-else در C++</h4>
+        <pre><code class="language-cpp">if (condition) {
     // ...
 } else {
     // ...
 }</code></pre>
-        </div>
     </div>
 
     <h4>شبیه‌سازی <code>elif</code></h4>
@@ -89,40 +83,36 @@ int main() {
     <p>
         حلقه <code>while</code> یک بدنه کد را تا زمانی که یک شرط درست باشد، تکرار می‌کند.
     </p>
-    <div class="comparison-grid">
-        <div class="python-comparison">
-            <h5>پایتون</h5>
-            <pre><code class="language-python">counter = 1
+    <div class="python-comparison">
+        <h4>مقایسه: حلقه while در پایتون</h4>
+        <pre><code class="language-python">counter = 1
 while counter <= 5:
     print("Hello, world")
     counter += 1</code></pre>
-        </div>
-        <div class="cpp-comparison">
-            <h5>C++</h5>
-            <pre><code class="language-cpp">int counter = 1;
+    </div>
+    <div class="cpp-comparison">
+        <h4>حلقه while در C++</h4>
+        <pre><code class="language-cpp">int counter = 1;
 while (counter <= 5) {
     cout << "Hello, world" << endl;
     counter++; // Same as counter = counter + 1
 }</code></pre>
-        </div>
     </div>
 
     <h4>حلقه <code>for</code></h4>
     <p>
         حلقه <code>for</code> به ما اجازه می‌دهد تا یک حلقه را برای تعداد مشخصی از تکرارها اجرا کنیم. این ساختار برای پیمایش در یک محدوده از مقادیر بسیار مفید است.
     </p>
-    <div class="comparison-grid">
-        <div class="python-comparison">
-            <h5>پایتون</h5>
-            <pre><code class="language-python">for i in range(5):
+    <div class="python-comparison">
+        <h4>مقایسه: حلقه for در پایتون</h4>
+        <pre><code class="language-python">for i in range(5):
     print(i * i)</code></pre>
-        </div>
-        <div class="cpp-comparison">
-            <h5>C++</h5>
-            <pre><code class="language-cpp">for (int i = 0; i < 5; i++) {
+    </div>
+    <div class="cpp-comparison">
+        <h4>حلقه for در C++</h4>
+        <pre><code class="language-cpp">for (int i = 0; i < 5; i++) {
     cout << i * i << endl;
 }</code></pre>
-        </div>
     </div>
     <p>
         ساختار حلقه <code>for</code> در C++ سه بخش دارد که با نقطه ویرگول از هم جدا شده‌اند: <code>for (initialization; condition; increment)</code>.
@@ -134,10 +124,9 @@ while (counter <= 5) {
     <p>
         همانطور که قبلاً اشاره شد، یکی از مزایای اصلی C++ سرعت آن است. بیایید یک حلقه ساده را که یک میلیارد بار تکرار می‌شود، در هر دو زبان مقایسه کنیم.
     </p>
-    <div class="comparison-grid">
-        <div class="python-comparison">
-            <h5>پایتون</h5>
-            <pre><code class="language-python">import time
+    <div class="python-comparison">
+        <h4>مقایسه: عملکرد پایتون</h4>
+        <pre><code class="language-python">import time
 start_time = time.time()
 n = 0
 while n < 1_000_000_000:
@@ -146,10 +135,10 @@ end_time = time.time()
 duration = end_time - start_time
 # Time taken: ~99 seconds (on a sample machine)
 </code></pre>
-        </div>
-        <div class="cpp-comparison">
-            <h5>C++</h5>
-            <pre><code class="language-cpp">#include &lt;chrono&gt;
+    </div>
+    <div class="cpp-comparison">
+        <h4>عملکرد C++</h4>
+        <pre><code class="language-cpp">#include &lt;chrono&gt;
 auto start = high_resolution_clock::now();
 int n = 0;
 while (n < 1'000'000'000) { // C++14+ allows ' for digit separation
@@ -159,7 +148,6 @@ auto stop = high_resolution_clock::now();
 auto duration = duration_cast&lt;milliseconds&gt;(stop - start);
 // Time taken: ~2334 milliseconds (on the same machine)
 </code></pre>
-        </div>
     </div>
     <p class="note">
         همانطور که می‌بینید، کد C++ به طور قابل توجهی سریع‌تر است. این به دلیل ماهیت کامپایلری و نزدیکی آن به سخت‌افزار است.
@@ -167,9 +155,9 @@ auto duration = duration_cast&lt;milliseconds&gt;(stop - start);
 
     <hr>
 
-    <h3>خلاصه و برگه تقلب (Cheat Sheet)</h3>
     <div class="cheat-sheet">
-        <h4>ساختارهای شرطی</h4>
+        <h4>خلاصه و برگه تقلب (Cheat Sheet)</h4>
+        <h5>ساختارهای شرطی</h5>
         <pre><code class="language-cpp">if (condition) {
     // ...
 } else if (other_condition) {

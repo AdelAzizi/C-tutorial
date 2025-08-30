@@ -75,6 +75,45 @@ int main(){
 }</code></pre>
     <p><strong>متدهای کلیدی:</strong> <code>+</code> (الحاق), <code>append()</code>, <code>length()</code>, <code>size()</code>, <code>find()</code>, <code>substr()</code>.</p>
 
+    <div class="quiz" id="matching-quiz-3">
+        <h4>تمرین تطبیقی: متدهای رشته</h4>
+        <p>هر متد رشته را با توضیح صحیح آن مطابقت دهید.</p>
+        <form id="matching-form-3">
+            <div class="matching-pair">
+                <label><code>push_back()</code></label>
+                <select data-correct="a">
+                    <option value="">...</option>
+                    <option value="a">یک کاراکتر به انتهای رشته اضافه می‌کند.</option>
+                    <option value="b">یک رشته در اندیس مشخصی درج می‌کند.</option>
+                    <option value="c">اندازه رشته را برمی‌گرداند.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <div class="matching-pair">
+                <label><code>insert()</code></label>
+                <select data-correct="b">
+                    <option value="">...</option>
+                    <option value="a">یک کاراکتر به انتهای رشته اضافه می‌کند.</option>
+                    <option value="b">یک رشته در اندیس مشخصی درج می‌کند.</option>
+                    <option value="c">اندازه رشته را برمی‌گرداند.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <div class="matching-pair">
+                <label><code>size()</code></label>
+                <select data-correct="c">
+                    <option value="">...</option>
+                    <option value="a">یک کاراکتر به انتهای رشته اضافه می‌کند.</option>
+                    <option value="b">یک رشته در اندیس مشخصی درج می‌کند.</option>
+                    <option value="c">اندازه رشته را برمی‌گرداند.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <button type="button" class="check-quiz-btn" data-quiz-id="3">بررسی پاسخ‌ها</button>
+        </form>
+        <div class="feedback-container"></div>
+    </div>
+
     <hr>
 
     <h3>۳. جداول هش (<code>std::unordered_map</code>)</h3>
@@ -106,6 +145,45 @@ int main() {
     }
 }</code></pre>
     <p><strong>متدهای کلیدی:</strong> <code>[]</code> (دسترسی), <code>insert()</code>, <code>erase()</code>, <code>count()</code> (برای بررسی وجود کلید).</p>
+
+    <div class="quiz" id="matching-quiz-4">
+        <h4>تمرین تطبیقی: عملگرهای جدول هش</h4>
+        <p>هر عملگر را با توضیح آن مطابقت دهید.</p>
+        <form id="matching-form-4">
+            <div class="matching-pair">
+                <label><code>mymap[k]</code></label>
+                <select data-correct="a">
+                    <option value="">...</option>
+                    <option value="a">مقدار مرتبط با کلید k را برمی‌گرداند.</option>
+                    <option value="b">یک ورودی را از map حذف می‌کند.</option>
+                    <option value="c">بررسی می‌کند که آیا کلید در map وجود دارد یا خیر.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <div class="matching-pair">
+                <label><code>mymap.erase(key)</code></label>
+                <select data-correct="b">
+                    <option value="">...</option>
+                    <option value="a">مقدار مرتبط با کلید k را برمی‌گرداند.</option>
+                    <option value="b">یک ورودی را از map حذف می‌کند.</option>
+                    <option value="c">بررسی می‌کند که آیا کلید در map وجود دارد یا خیر.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <div class="matching-pair">
+                <label><code>mymap.count(key)</code></label>
+                <select data-correct="c">
+                    <option value="">...</option>
+                    <option value="a">مقدار مرتبط با کلید k را برمی‌گرداند.</option>
+                    <option value="b">یک ورودی را از map حذف می‌کند.</option>
+                    <option value="c">بررسی می‌کند که آیا کلید در map وجود دارد یا خیر.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <button type="button" class="check-quiz-btn" data-quiz-id="4">بررسی پاسخ‌ها</button>
+        </form>
+        <div class="feedback-container"></div>
+    </div>
 
     <hr>
 
@@ -141,9 +219,9 @@ int main() {
 
     <hr>
 
-    <h3>خلاصه و برگه تقلب (Cheat Sheet)</h3>
     <div class="cheat-sheet">
-        <h4>تعریف مجموعه‌ها</h4>
+        <h4>خلاصه و برگه تقلب (Cheat Sheet)</h4>
+        <h5>تعریف مجموعه‌ها</h5>
         <pre><code class="language-cpp">// Vector (لیست پویا)
 #include &lt;vector&gt;
 vector&lt;int&gt; v = {1, 2, 3};
@@ -162,4 +240,5 @@ m["key"] = 100;
 unordered_set&lt;int&gt; us = {1, 2, 3};
 </code></pre>
     </div>
+    <button class="complete-btn" data-section-id="08-collections">تکمیل و ادامه</button>
 </div>

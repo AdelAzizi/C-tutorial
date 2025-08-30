@@ -130,9 +130,50 @@ cout &lt;&lt; theBool &lt;&lt; endl;</code></pre>
 
     <hr>
 
-    <h3>خلاصه و برگه تقلب (Cheat Sheet)</h3>
+    <div class="quiz" id="matching-quiz-1">
+        <h4>تمرین تطبیقی: انواع داده</h4>
+        <p>اصطلاحات زیر را با تعاریف صحیح آن‌ها مطابقت دهید.</p>
+        <form id="matching-form-1">
+            <div class="matching-pair">
+                <label>Address-of Operator (&)</label>
+                <select data-correct="a">
+                    <option value="">تعریف را انتخاب کنید...</option>
+                    <option value="a">برای بدست آوردن آدرس حافظه یک متغیر استفاده می‌شود.</option>
+                    <option value="b">یک نوع داده بنیادی که قابل تجزیه نیست.</option>
+                    <option value="c">دسترسی به مقداری که یک اشاره‌گر به آن اشاره می‌کند.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <div class="matching-pair">
+                <label>Atomic Data Type</label>
+                <select data-correct="b">
+                    <option value="">تعریف را انتخاب کنید...</option>
+                    <option value="a">برای بدست آوردن آدرس حافظه یک متغیر استفاده می‌شود.</option>
+                    <option value="b">یک نوع داده بنیادی که قابل تجزیه نیست.</option>
+                    <option value="c">دسترسی به مقداری که یک اشاره‌گر به آن اشاره می‌کند.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <div class="matching-pair">
+                <label>Dereferencing a Pointer</label>
+                <select data-correct="c">
+                    <option value="">تعریف را انتخاب کنید...</option>
+                    <option value="a">برای بدست آوردن آدرس حافظه یک متغیر استفاده می‌شود.</option>
+                    <option value="b">یک نوع داده بنیادی که قابل تجزیه نیست.</option>
+                    <option value="c">دسترسی به مقداری که یک اشاره‌گر به آن اشاره می‌کند.</option>
+                </select>
+                <span class="feedback-icon"></span>
+            </div>
+            <button type="button" class="check-quiz-btn" data-quiz-id="1">بررسی پاسخ‌ها</button>
+        </form>
+        <div class="feedback-container"></div>
+    </div>
+
+    <hr>
+
     <div class="cheat-sheet">
-        <h4>انواع داده پایه</h4>
+        <h4>خلاصه و برگه تقلب (Cheat Sheet)</h4>
+        <h5>انواع داده پایه</h5>
         <ul>
             <li><code>int a = 10;</code> - عدد صحیح</li>
             <li><code>float b = 10.5f;</code> - عدد اعشاری (پسوند f توصیه می‌شود)</li>
@@ -153,23 +194,4 @@ cout &lt;&lt; theBool &lt;&lt; endl;</code></pre>
     </div>
 </div>
 
-<script>
-function checkQuiz() {
-    const correctAnswer = 'c';
-    const selected = document.querySelector('input[name="q1"]:checked');
-    const feedback = document.getElementById('quiz-feedback');
-    if (!selected) {
-        feedback.textContent = 'لطفاً یک گزینه را انتخاب کنید.';
-        feedback.style.color = 'orange';
-        return;
-    }
-    if (selected.value === correctAnswer) {
-        feedback.textContent = '✅ صحیح است! در C++، هر مقدار عددی غیر صفر هنگام تبدیل به bool، به true (یا 1) تبدیل می‌شود.';
-        feedback.style.color = 'lightgreen';
-    } else {
-        feedback.textContent = '❌ اشتباه است. دوباره تلاش کنید. به نحوه تبدیل انواع داده به bool در C++ فکر کنید.';
-        feedback.style.color = 'salmon';
-    }
-}
-</script>
 <button class="complete-btn" data-section-id="04-data-types">تکمیل و ادامه</button>

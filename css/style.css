@@ -6,6 +6,12 @@
     --accent-color: #bb86fc;
     --border-color: #333;
     --code-bg: #2d2d2d;
+    --python-bg: #1e2a3e;
+    --python-border: #3a86ff;
+    --cheatsheet-bg: #2a2a2a;
+    --cheatsheet-border: #a259ff;
+    --quiz-bg: #3c1e3e;
+    --quiz-border: #ff3a9d;
 }
 
 body {
@@ -26,6 +32,32 @@ header {
     padding: 1rem 2rem;
     border-bottom: 1px solid var(--border-color);
     text-align: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sidebar-toggle {
+    position: absolute;
+    right: 1.5rem; /* RTL layout */
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 0.1rem 0.6rem;
+    line-height: 1.2;
+    transition: background-color 0.3s, color 0.3s;
+    z-index: 1000;
+}
+
+#sidebar-toggle:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
 }
 
 header h1 {
@@ -44,6 +76,8 @@ header h1 {
     padding: 1rem;
     border-left: 1px solid var(--border-color);
     overflow-y: auto;
+    transition: transform 0.4s ease;
+    z-index: 999;
 }
 
 #sidebar h2 {
@@ -72,10 +106,23 @@ header h1 {
     color: var(--primary-bg);
 }
 
+#sidebar #toc li.completed a {
+    color: #a9ffa9; /* Light green for completed */
+    font-weight: bold;
+}
+
+#sidebar #toc li.completed a::before {
+    content: '✔ ';
+    color: #a9ffa9;
+}
+
+#sidebar #toc li.locked {
+    opacity: 0.6;
+}
+
 #sidebar #toc li.locked a {
     color: var(--secondary-text);
     cursor: not-allowed;
-    pointer-events: none;
 }
 
 
@@ -83,11 +130,125 @@ main#content {
     flex-grow: 1;
     margin-right: 270px; /* sidebar width + some padding */
     padding: 2rem;
+    transition: margin-right 0.4s ease;
+}
+
+/* Styles for collapsed sidebar */
+body.sidebar-collapsed #sidebar {
+    transform: translateX(100%); /* Move sidebar out of view for RTL */
+}
+
+body.sidebar-collapsed main#content {
+    margin-right: 0;
+}
+
+/* Styles for Special Content Blocks */
+.python-comparison, .cpp-comparison, .cheat-sheet, .quiz {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.python-comparison {
+    background-color: var(--python-bg);
+    border-color: var(--python-border);
+}
+
+.cpp-comparison {
+    background-color: var(--secondary-bg);
+    border-color: var(--border-color);
+}
+
+.cheat-sheet {
+    background-color: var(--cheatsheet-bg);
+    border-color: var(--cheatsheet-border);
+}
+
+.quiz {
+    background-color: var(--quiz-bg);
+    border-color: var(--quiz-border);
+}
+
+/* Add titles for these blocks */
+.python-comparison h4, .cpp-comparison h4, .cheat-sheet h4, .quiz p strong {
+    margin-top: 0;
+    color: #fff; /* White title for better contrast on colored backgrounds */
+    border-bottom: 2px solid;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.python-comparison h4 { border-color: var(--python-border); }
+.cheat-sheet h4 { border-color: var(--cheatsheet-border); }
+.quiz p strong { border-color: var(--quiz-border); }
+
+.matching-pair {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.matching-pair label {
+    flex-basis: 200px;
+    flex-shrink: 0;
+}
+
+.matching-pair select {
+    flex-grow: 1;
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    border: 1px solid var(--border-color);
+    padding: 0.3rem;
+    border-radius: 3px;
+}
+
+.matching-pair .feedback-icon {
+    margin-right: 1rem; /* RTL */
+    font-size: 1.2rem;
+    width: 20px;
+    text-align: center;
 }
 
 .welcome-message {
     text-align: center;
     margin-top: 4rem;
+}
+
+.diagram-placeholder {
+    background-color: #222;
+    border: 2px dashed #555;
+    padding: 2rem;
+    text-align: center;
+    color: #888;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+}
+
+.complete-btn {
+    display: block;
+    margin: 2rem auto 1rem;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--primary-bg);
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.complete-btn:hover {
+    background-color: #a259ff;
+}
+
+.complete-btn:disabled {
+    background-color: #555;
+    color: #999;
+    cursor: not-allowed;
 }
 
 pre {
